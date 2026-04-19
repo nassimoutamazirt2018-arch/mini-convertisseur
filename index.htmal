@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Convertisseur</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        select, input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #0078ff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #005fcc;
+        }
+
+        #resultat {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Mini Convertisseur</h1>
+
+        <label for="conversion">Choisir une conversion :</label>
+        <select id="conversion">
+            <option value="km_m">Kilomètres → Mètres</option>
+            <option value="m_km">Mètres → Kilomètres</option>
+            <option value="c_f">Celsius → Fahrenheit</option>
+            <option value="f_c">Fahrenheit → Celsius</option>
+            <option value="kg_g">Kilogrammes → Grammes</option>
+            <option value="g_kg">Grammes → Kilogrammes</option>
+            <option value="cm_m">Centimètres → Mètres</option>
+            <option value="m_cm">Mètres → Centimètres</option>
+            <option value="h_min">Heures → Minutes</option>
+            <option value="min_h">Minutes → Heures</option>
+        </select>
+
+        <input type="number" id="valeur" placeholder="Entrer une valeur">
+
+        <button onclick="convertir()">Convertir</button>
+
+        <div id="resultat"></div>
+    </div>
+
+    <script>
+        function convertir() {
+            let type = document.getElementById("conversion").value;
+            let valeur = parseFloat(document.getElementById("valeur").value);
+            let resultat = 0;
+
+            if (isNaN(valeur)) {
+                document.getElementById("resultat").innerHTML = "Veuillez entrer une valeur valide.";
+                return;
+            }
+
+            switch(type) {
+                case "km_m": resultat = valeur * 1000; break;
+                case "m_km": resultat = valeur / 1000; break;
+                case "c_f": resultat = (valeur * 9/5) + 32; break;
+                case "f_c": resultat = (valeur - 32) * 5/9; break;
+                case "kg_g": resultat = valeur * 1000; break;
+                case "g_kg": resultat = valeur / 1000; break;
+                case "cm_m": resultat = valeur / 100; break;
+                case "m_cm": resultat = valeur * 100; break;
+                case "h_min": resultat = valeur * 60; break;
+                case "min_h": resultat = valeur / 60; break;
+            }
+
+            document.getElementById("resultat").innerHTML = "Résultat : " + resultat;
+        }
+    </script>
+
+</body>
+</html>
